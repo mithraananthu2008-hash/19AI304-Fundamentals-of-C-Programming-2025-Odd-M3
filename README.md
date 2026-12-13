@@ -28,7 +28,41 @@ To formulate a C program to convert a decimal number into its binary equivalent 
 ### Step 8: 
    Stop
 # Program:
-# Output:
+#include <stdio.h>
+
+int main()
+{
+    int n, binary[32], i = 0;
+
+    printf("Enter a decimal number: ");
+    scanf("%d", &n);
+
+    if(n == 0)
+    {
+        printf("Binary equivalent: 0");
+    }
+    else
+    {
+        while(n > 0)
+        {
+            binary[i] = n % 2;
+            n = n / 2;
+            i++;
+        }
+
+        printf("Binary equivalent: ");
+
+        for(i = i - 1; i >= 0; i--)
+        {
+            printf("%d", binary[i]);
+        }
+    }
+
+    return 0;
+}
+
+# Output:Enter a decimal number: 10
+Binary equivalent: 1010
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -67,7 +101,72 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 9: 
   Stop
 # Program:
-# Output:
+#include <stdio.h>
+
+int main()
+{
+    int a[10][10], r, c, i, j, k;
+    int min, max, found = 0;
+
+    printf("Enter rows and columns: ");
+    scanf("%d %d", &r, &c);
+
+    printf("Enter matrix elements:\n");
+    for(i = 0; i < r; i++)
+    {
+        for(j = 0; j < c; j++)
+        {
+            scanf("%d", &a[i][j]);
+        }
+    }
+
+    for(i = 0; i < r; i++)
+    {
+        min = a[i][0];
+        k = 0;
+
+        for(j = 1; j < c; j++)
+        {
+            if(a[i][j] < min)
+            {
+                min = a[i][j];
+                k = j;
+            }
+        }
+
+        max = a[0][k];
+
+        for(j = 1; j < r; j++)
+        {
+            if(a[j][k] > max)
+            {
+                max = a[j][k];
+            }
+        }
+
+        if(min == max)
+        {
+            printf("Saddle Point: %d\n", min);
+            printf("Position: %d %d\n", i + 1, k + 1);
+            found = 1;
+        }
+    }
+
+    if(found == 0)
+    {
+        printf("No Saddle Point");
+    }
+
+    return 0;
+}
+
+# Output:Enter rows and columns: 3 3
+Enter matrix elements:
+1 2 3
+4 5 6
+7 8 9
+Saddle Point: 7
+Position: 3 1
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -101,7 +200,33 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10: 
   Stop
 # Program:
-# Output:
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    char str[100], temp;
+    int i, len;
+
+    printf("Enter a string: ");
+    scanf("%s", str);
+
+    len = strlen(str);
+
+    for(i = 0; i < len / 2; i++)
+    {
+        temp = str[i];
+        str[i] = str[len - i - 1];
+        str[len - i - 1] = temp;
+    }
+
+    printf("Reversed string: %s", str);
+
+    return 0;
+}
+
+# Output:Enter a string: HELLO
+Reversed string: OLLEH
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -135,15 +260,59 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:
   Stop
 # Program:
-# Output:
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    char str[100];
+    int i, j, count, len;
+    int visited[100] = {0};
+
+    printf("Enter a string: ");
+    scanf("%s", str);
+
+    len = strlen(str);
+
+    for(i = 0; i < len; i++)
+    {
+        if(visited[i] == 0)
+        {
+            count = 1;
+
+            for(j = i + 1; j < len; j++)
+            {
+                if(str[i] == str[j])
+                {
+                    count++;
+                    visited[j] = 1;
+                }
+            }
+
+            printf("%c = %d\n", str[i], count);
+        }
+    }
+
+    return 0;
+}
+
+# Output:Enter a string: programming
+p = 1
+r = 2
+o = 1
+g = 2
+a = 1
+m = 2
+i = 1
+n = 1
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
 
+  
 # 19AI304-Fundamentals-of-C-Programming-2025-Odd-M3
 # IAPR-3- Module 3 - FoC
-# Ex.No:15
-  Formulate a C program to remove duplicate words from a given string and display the string with only unique words.
+# Ex.No:15Formulate a C program to remove duplicate words from a given string and display the string with only unique words.
 # Date : 
 # Aim:
   To formulate a C program to remove duplicate words from a given string and display the string with only unique words.
@@ -169,7 +338,59 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8: 
   Stop
 # Program:
-# Output:
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    char str[200], words[50][50];
+    char result[200] = "";
+    int i, j, n = 0, found;
+
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);
+
+    char *token = strtok(str, " \n");
+
+    while(token != NULL)
+    {
+        found = 0;
+
+        for(i = 0; i < n; i++)
+        {
+            if(strcmp(words[i], token) == 0)
+            {
+                found = 1;
+                break;
+            }
+        }
+
+        if(found == 0)
+        {
+            strcpy(words[n], token);
+            n++;
+        }
+
+        token = strtok(NULL, " \n");
+    }
+
+    for(i = 0; i < n; i++)
+    {
+        strcat(result, words[i]);
+
+        if(i < n - 1)
+        {
+            strcat(result, " ");
+        }
+    }
+
+    printf("String after removing duplicates: %s", result);
+
+    return 0;
+}
+
+# Output:Enter a string: C is easy and C is powerful
+String after removing duplicates: C is easy and powerful
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
